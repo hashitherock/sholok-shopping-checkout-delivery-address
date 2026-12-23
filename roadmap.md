@@ -1,0 +1,11 @@
+# Checkout roadmap
+- [x] Recreate original checkout design and complete local location dataset.
+- [x] Implement cart, coupons, delivery, address, payments, local order persistence and accessible confirmation.
+- [x] Verify rules, complete checkout, persistence and all requested screen widths.
+- [x] Remove repeated summary products, update confirmation wording and Amount label, and refine the premium presentation.
+- [x] Check revised desktop/mobile checkout and confirmation.
+- [x] Remove the confirmation disclaimer line and visible Demo wording.
+- [x] Show initial products when opening checkout with an empty saved cart; preserve normal removal and completed orders.
+- [x] Remove My orders controls and the empty-cart message and Browse products block without deleting saved orders.
+- [x] Remove red-orange #D31710 from the whole interface and keep purple accents only.
+- [x] Bring red-orange #D31710 back as a sparing accent on required marks, validation messages, remove actions and the discount amount.- [ ] Refine Delivery Address and address-book controls for all screen widths, and give payment methods distinct provider colors.
