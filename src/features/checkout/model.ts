@@ -18,11 +18,11 @@ export function openingCart(saved: Product[]): Product[] {
  const products = saved.length > 0 ? saved : initialCart;
  return products.map(p=>({...p,image:initialCart.find(item=>item.id===p.id)?.image??p.image}));
 }
-export type Address = {fullName:string;phone:string;division:string;district:string;area:string;otherArea:string;street:string;postcode:string;landmark:string;notes:string;label:'Home'|'Office'};
+export type Address = {fullName:string;phone:string;division:string;district:string;area:string;otherArea:string;street:string;landmark:string;notes:string;label:'Home'|'Office'};
 export type SavedAddress = Address & {id:string;isDefault:boolean};
-export const blankAddress: Address = {fullName:'',phone:'',division:'',district:'',area:'',otherArea:'',street:'',postcode:'',landmark:'',notes:'',label:'Home'};
-const sampleDefault: SavedAddress = {id:'sample-dhaka-home',isDefault:true,fullName:'Ayesha Rahman',phone:'01712345678',division:'Dhaka',district:'Dhaka',area:'Dhanmondi',otherArea:'',street:'House 18, Road 7, Dhanmondi',postcode:'1209',landmark:'Near Dhanmondi Lake',notes:'',label:'Home'};
-const sampleOffice: SavedAddress = {id:'sample-dhaka-office',isDefault:false,fullName:'Ayesha Rahman',phone:'01712345678',division:'Dhaka',district:'Dhaka',area:'Gulshan',otherArea:'',street:'House 24, Road 12, Gulshan 1',postcode:'1212',landmark:'',notes:'Call on arrival',label:'Office'};
+export const blankAddress: Address = {fullName:'',phone:'',division:'',district:'',area:'',otherArea:'',street:'',landmark:'',notes:'',label:'Home'};
+const sampleDefault: SavedAddress = {id:'sample-dhaka-home',isDefault:true,fullName:'Ayesha Rahman',phone:'01712345678',division:'Dhaka',district:'Dhaka',area:'Dhanmondi',otherArea:'',street:'House 18, Road 7, Dhanmondi',landmark:'Near Dhanmondi Lake',notes:'',label:'Home'};
+const sampleOffice: SavedAddress = {id:'sample-dhaka-office',isDefault:false,fullName:'Ayesha Rahman',phone:'01712345678',division:'Dhaka',district:'Dhaka',area:'Gulshan',otherArea:'',street:'House 24, Road 12, Gulshan 1',landmark:'',notes:'Call on arrival',label:'Office'};
 export const sampleAddressBook: SavedAddress[] = [sampleDefault,sampleOffice];
 export const paymentNames = {cod:'Cash on Delivery',bkash:'bKash',nagad:'Nagad',online:'Card / Online Payment'};
 export type Payment = keyof typeof paymentNames;
@@ -38,10 +38,10 @@ export const deliveryChargeConfig = {
  unavailableDistricts: ['Bandarban','Rangamati','Khagrachhari'] as string[],
 };
 export function delivery(address: Pick<Address,'division'|'district'>) {
- if (!divisions.includes(address.division) || !districtsFor(address.division).includes(address.district)) return {fee:0,available:false,estimate:'Select a valid district to see the delivery estimate.',region:'Sample delivery rates only'};
- if (deliveryChargeConfig.unavailableDistricts.includes(address.district)) return {fee:0,available:false,estimate:'Delivery is not available in this sample zone.',region:'This address is outside the configured sample coverage'};
+  if (!divisions.includes(address.division) || !districtsFor(address.division).includes(address.district)) return {fee:0,available:false,estimate:'Select a valid district to see the delivery estimate.'};
+  if (deliveryChargeConfig.unavailableDistricts.includes(address.district)) return {fee:0,available:false,estimate:'Delivery is not available in this sample zone.'};
  const fee=address.division==='Dhaka'?(address.district==='Dhaka'?deliveryChargeConfig.dhakaCity:deliveryChargeConfig.dhakaDivision):deliveryChargeConfig.otherDivisions;
- return {fee,available:true,estimate:address.division==='Dhaka'?'Estimated delivery in 2–3 business days':'Estimated delivery in 3–7 business days',region:'Illustrative sample rate · not an actual Sholok delivery price'};
+  return {fee,available:true,estimate:address.division==='Dhaka'?'Estimated delivery in 2–3 business days':'Estimated delivery in 3–7 business days'};
 }
 export const clampQuantity = (quantity:number) => Math.min(20,Math.max(1,Math.trunc(quantity)||1));
 export function totals(cart:Product[], address:Pick<Address,'division'|'district'>, coupon:Coupon) {
@@ -68,7 +68,6 @@ export const addressSchema = z.object({
  area:z.string().min(1,'Please select your area / upazila.'),
  otherArea:z.string().max(100,'Locality must be 100 characters or fewer.'),
  street:z.string().trim().min(1,'Please enter your house, road or block details.').max(250,'Address must be 250 characters or fewer.'),
- postcode:z.string().max(20,'Post code must be 20 characters or fewer.'),
  landmark:z.string().max(150,'Landmark must be 150 characters or fewer.'),
  notes:z.string().max(300,'Instructions must be 300 characters or fewer.'),
  label:z.enum(['Home','Office']),
@@ -111,4 +110,4 @@ export function isSavedAddresses(value:unknown):value is SavedAddress[] {
  return Array.isArray(value)&&value.every(a=>isAddress(a)&&typeof (a as SavedAddress).id==='string'&&typeof (a as SavedAddress).isDefault==='boolean')&&(value.length===0||value.filter(a=>a.isDefault).length===1);
 }
 export function isOrders(value:unknown):value is Order[] {return Array.isArray(value)&&value.every(o=>o&&typeof o.id==='string'&&typeof o.date==='string'&&isAddress(o.address)&&isCart(o.products)&&o.payment in paymentNames&&Number.isFinite(o.total));}
-export function normalizeAddress(address:Address):Address {return {...blankAddress,...address};}
+export function normalizeAddress(address:Address):Address {return {fullName:address.fullName,phone:address.phone,division:address.division,district:address.district,area:address.area,otherArea:address.otherArea,street:address.street,landmark:address.landmark,notes:address.notes,label:address.label};}
