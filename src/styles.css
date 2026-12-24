@@ -142,3 +142,37 @@ input[type=checkbox]{accent-color:var(--brand-accent)}
 .payment-option:has(.payment-emoji.bkash).selected .radio-mark:after{background:var(--payment-bkash)}
 .payment-option:has(.payment-emoji.nagad).selected .radio-mark{border-color:var(--payment-nagad)}
 .payment-option:has(.payment-emoji.nagad).selected .radio-mark:after{background:var(--payment-nagad)}
+
+/* Checkout progress, compact address controls, and provider-specific payment accents. */
+.checkout-progress{margin:0 0 20px;padding:12px 16px;border:1px solid var(--border);border-radius:12px;background:var(--card);box-shadow:var(--panel-shadow)}
+.checkout-progress ol{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none}
+.checkout-progress ol::before{content:"";position:absolute;top:14px;left:10%;right:10%;height:2px;background:var(--border)}
+.progress-step{position:relative;z-index:1;display:flex;min-width:0;flex-direction:column;align-items:center;gap:5px;color:var(--faint);font-size:12px;font-weight:600;text-align:center}
+.progress-marker{display:grid;width:29px;height:29px;place-items:center;border:1px solid var(--border);border-radius:50%;background:var(--card);color:var(--muted-foreground);font-size:12px;font-weight:800}
+.progress-step.is-complete{color:var(--primary)}
+.progress-step.is-complete .progress-marker{border-color:var(--primary);background:var(--primary);color:var(--primary-foreground)}
+.progress-step.is-current{color:var(--foreground);font-weight:800}
+.progress-step.is-current .progress-marker{border:2px solid var(--brand-accent);background:var(--brand-accent-soft);color:var(--brand-accent-dark)}
+.progress-step.is-upcoming .progress-marker{background:var(--muted)}
+.payment-options{--payment-cod:oklch(0.57 0.13 168);--payment-bkash:oklch(0.56 0.22 8);--payment-nagad:oklch(0.68 0.16 55);--payment-online:oklch(0.54 0.16 250)}
+.payment-option.payment-cod{--provider-color:var(--payment-cod)}
+.payment-option.payment-bkash{--provider-color:var(--payment-bkash)}
+.payment-option.payment-nagad{--provider-color:var(--payment-nagad)}
+.payment-option.payment-online{--provider-color:var(--payment-online)}
+.payment-option[class*="payment-"]{border-color:color-mix(in oklch,var(--provider-color) 38%,var(--border))}
+.payment-option[class*="payment-"]:hover,.payment-option[class*="payment-"].selected{border-color:var(--provider-color);background:color-mix(in oklch,var(--provider-color) 10%,var(--card))}
+.payment-option[class*="payment-"] .payment-emoji{background:var(--provider-color);color:white}
+.payment-option[class*="payment-"].selected .radio-mark{border-color:var(--provider-color)}
+.payment-option[class*="payment-"].selected .radio-mark::after{background:var(--provider-color)}
+.payment-hint{min-height:40px}
+.order-confirm-details h3{margin:14px 0 6px;padding-top:10px;border-top:1px solid var(--divider);color:var(--foreground);font-size:13px;font-weight:800}
+.order-confirm-details h3:first-child{margin-top:0;padding-top:0;border-top:0}
+.order-confirm-details .confirmation-product{align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--divider)}
+.confirmation-product>span{display:flex;min-width:0;flex-direction:column;gap:3px;overflow-wrap:anywhere}
+.confirmation-product small,.demo-order-number>span{color:var(--muted-foreground);font-size:11px;font-weight:500}
+.confirmation-total{margin-top:5px;border-top:1px solid var(--border)}
+.confirmation-total strong{color:var(--primary)!important;font-size:16px}
+@media(min-width:801px){.sidebar{position:sticky;top:14px}}
+@media(max-width:800px){.checkout-layout{grid-template-columns:minmax(0,1fr)}.main-column{grid-row:1}.sidebar{grid-row:2;position:static}.checkout-progress{margin-bottom:16px}.section-heading{min-width:0}.section-heading>div{min-width:0}.required-note{white-space:normal;text-align:right}.address-card-controls{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}}
+@media(max-width:540px){.checkout-progress{padding:10px 6px}.checkout-progress ol{gap:0}.checkout-progress ol::before{left:10%;right:10%;top:13px}.progress-step{gap:4px;font-size:10px;line-height:1.2}.progress-marker{width:27px;height:27px;font-size:11px}.address-card-controls{grid-template-columns:minmax(0,1fr)}.saved-address-title{gap:5px}.saved-address-title strong{max-width:100%;overflow-wrap:anywhere}.checkout-address-choice{gap:9px}.payment-option{min-width:0}.payment-copy{overflow-wrap:anywhere}.account-address-link{max-width:64%;padding:8px 10px;font-size:12px}.demo-order-number>span{display:block;margin-top:8px}.order-confirm-details .confirmation-product{gap:8px}}
+@media(max-width:360px){.header-inner{gap:8px}.brand-wordmark{font-size:21px}.account-address-link{gap:5px;padding:7px 8px;font-size:11px}.checkout-progress{margin-left:-3px;margin-right:-3px}.progress-step{font-size:9px}}

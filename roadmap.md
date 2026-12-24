@@ -9,6 +9,6 @@
 - [x] Remove My orders controls and the empty-cart message and Browse products block without deleting saved orders.
 - [x] Remove red-orange #D31710 from the whole interface and keep purple accents only.
 - [x] Bring red-orange #D31710 back as a sparing accent on required marks, validation messages, remove actions and the discount amount.
-- [ ] Refine Delivery Address and address-book controls for all screen widths, and give payment methods distinct provider colors.
-- [ ] Add responsive checkout progress, payment instructions, protected order submission and complete local order/shipment confirmation details.
+- [x] Refine Delivery Address and address-book controls for all screen widths, and give payment methods distinct provider colors.
+- [x] Add responsive checkout progress, payment instructions, protected order submission and complete local order/shipment confirmation details.
 - [ ] Remove postcode fields and the specifically requested delivery-rate disclaimers; verify all checkout widths and interactions.
